@@ -13,14 +13,15 @@ The following installation process is for Ubuntu 16.04 LTS or higher.
 
 Seamless Threat Intelligence Platform runs as **stip** user by default.
 
+* create user & add to "stip" group
  ```
- # create user
- sudo adduser stip
- # add to "stip" group 
- sudo adduser stip stip
- # add sudo/adm group
- sudo gpasswd -a stip sudo
- sudo gpasswd -a stip adm
+ $ sudo adduser stip
+ $ sudo adduser stip stip
+ ```
+* add sudo/adm group
+ ```
+ $ sudo gpasswd -a stip sudo
+ $ sudo gpasswd -a stip adm
  ```
 
 Log out current user and log in as **stip** user.
