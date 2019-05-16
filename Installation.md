@@ -32,6 +32,7 @@ Install to "**/opt/s-tip**" directory by default.
 * Clone git repository
 ```
 $ sudo apt update
+$ cd /home/stip
 $ git clone https://github.com/s-tip/stip-common.git
  ```
 
