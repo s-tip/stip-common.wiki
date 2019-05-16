@@ -1,5 +1,3 @@
-# Configuration
-
 [AlienVault OTX Adapter](#alienvault_otx_adapter)
 
 [MISP Adapter](#misp_adapter)
