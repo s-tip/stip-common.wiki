@@ -1,0 +1,83 @@
+# Seamless Threat Intelligence Platform (S-TIP)
+
+**S**eamless **T**hreat **I**ntelligence **P**latform enables better incident response and information sharing, which brings down barriers among separate practices of CTI sharing.
+
+S-TIP is built around a very simple, but extremely powerful concept - Convert whatever CTI into a STIX file or a set of STIX files, send them around, and create different views dynamically from those STIX file.
+
+## STIX/TAXII Support
+* STIX 1.1/1.2/2.0
+* TAXII 1.1 Client/Server
+
+TAXII 2.0 compatibility is coming soon.
+
+## S-TIP Architecture
+
+S-TIP consists of three modules. 
+
+1. RS
+2. SNS
+3. GV
+
+![S-TIP Architecture](https://github.com/s-tip/stip-common/raw/images/S-TIP_architecture.png)
+
+### 1. RS (Repository System)
+
+RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1.x and STIX 2.x data. RS serves as a TAXII client. RS as a TAXII client can connect to TAXII servers to download STIX files.
+(RS also serves as TAXII server with using [opentaxii](https://github.com/eclecticiq/OpenTAXII).)
+
+![RS List view](https://github.com/s-tip/stip-common/raw/images/RS_List.png)
+
+#### Adapter for CTI sources / 3rd party tools
+
+* AlienVault OTX
+* MISP
+* iSIGHTPartners
+
+### 2. SNS (Social Networking Service)
+
+SNS is a practical interface of social media for users. It uses [bootcamp](https://github.com/vitorfs/bootcamp) internally.
+
+![screenshot](https://github.com/s-tip/stip-common/raw/images/stip_oss_screenshot%E3%83%BC.PNG)
+
+Important to note is that there are both human CTI and System CTI in the same timeline.
+
+User creates a new post with Title/Content/Attachment files(e.g. csv of indicators)/TLP/Sharing Range. The post is automatically converted to a STIX file and accumulated into RS. 
+
+#### CTI Element Extractor
+
+　S-TIP tries to extract IoCs and other elements like CVEs from the post and its attachments. Currently, it extracts
+
+* Domain names
+* Email addresses
+* File names
+* IPv4 addresses
+* MD5/SHA1/SHA256/SHA512/ hash values
+* URLs
+
+#### TLP
+
+　The TLP (Red/Amber/Green/White) is saved into the STIX.
+
+#### Sharing Range
+
+　Sharing Range is **not** saved in STIX. This is for sharing with other users in the S-TIP instance.
+
+#### Third Party Tool Integration
+
+* JIRA
+
+### 3. GV (Graph View)
+
+GV is a CTI Graph Analytics View. 
+
+It visualizes STIX as CTI connected graph. Nodes are STIX elements like Indicators/Observables/Threat Actors/TTPs/Exploit Targets/Course of Actions/Campaigns.
+
+When the user select a specific STIX, S-TIP automatically searches related STIX stored in RS and lists them. Related STIXs are linked to each other through thick links.
+(In the below diagram, Each STIX has the same IPv4 address as indicator). 
+
+![GV](https://github.com/s-tip/stip-common/raw/images/gv_similarity_ipv4_with_2Campaign.png)
+
+## Future Work
+* Migration to Python 3.x
+* Slack integration
+* TAXII 2.x support
