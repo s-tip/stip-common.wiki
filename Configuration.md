@@ -2,6 +2,8 @@
 
 [MISP Adapter](#misp_adapter)
 
+[TAXII Client](https://github.com/s-tip/stip-common/wiki/TAXII-Client)
+
 ## AlienVault OTX Adapter
 
 This configuration enables RS to collect CTI from AlienVault OTX and automatically create new posts in SNS.
