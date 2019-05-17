@@ -33,6 +33,10 @@ RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1
 * MISP
 * iSIGHTPartners
 
+#### REST API
+
+See the [REST API](https://github.com/s-tip/stip-common/wiki/REST-API).
+
 ### 2. SNS (Social Networking Service)
 
 SNS is a practical interface of social media for users. It uses [bootcamp](https://github.com/vitorfs/bootcamp) internally.
