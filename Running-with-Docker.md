@@ -20,6 +20,7 @@ $ git clone https://github.com/s-tip/stip-common.git
 $ cd stip-common/docker
 $ docker-compose up
 ```
+If you are using MacOS/Windows, There is a problem that docker volumes doesn't work with MongoDB. Comment out "volumes" line in docker-compose.yml.
 
 ## Access to the Web GUI
 
