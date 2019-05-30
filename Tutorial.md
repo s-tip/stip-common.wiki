@@ -2,7 +2,7 @@
 
 ### Create New Post
 
-* Log in to SNS
+* Log in to SNS.
 
 * Click "New" and modify a title (auto fill)
 
@@ -13,6 +13,8 @@ I share my test CTI:
 (your favorite domain name)
 (your favorite CVE number)
 ```
+
+![Create Post](https://github.com/s-tip/stip-common/blob/images/SNS_createPost.PNG)
 
 * Select your favorite TLP
 
@@ -43,19 +45,18 @@ Your post will be appeared on top of feed. You can view the post by clicking tit
 
 ### Upload STIX File
 
-1. Create Community
+* Log in to RS and click "Upload" in menu.
 
-　　Click Configuration -> Community in RS menu and create new community.
+![Upload STIX](https://github.com/s-tip/stip-common/blob/images/RS_upload_STIX.PNG)
 
-　　(e.g. "test community")
+* Choose "Community" for the STIX file that you are going to upload. In general, you had better give a "Community" name as CTI source. You can create new Community (e.g. "test community") by clicking "Configuration" -> "Community" in menu.
 
-2. Upload STIX
+* Choose STIX file.
 
-　　Click Upload in RS menu and 
-- Select the Community "test community"
-- Select STIX file to upload
-- Input Package Name (If you leave it blank, title will be set with STIX title)
+* Enter package name if you want to name it. If you leave it blank, title will be set with STIX title. Then click "Upload".
 
-　　Then click "Upload".
+* Click "List" in RS menu and confirm the uploaded STIX is listed.
 
-　　Click "List" in RS menu and confirm the uploaded STIX is listed.
+### More Information
+
+[Configure](https://github.com/s-tip/stip-common/wiki/Configuration) S-TIP for the next step.
