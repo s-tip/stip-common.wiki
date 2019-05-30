@@ -2,6 +2,8 @@
 
 [MISP Adapter](#misp_adapter)
 
+[Slack Integration](#slack-integration)
+
 [TAXII Client](https://github.com/s-tip/stip-common/wiki/TAXII-Client)
 
 ## AlienVault OTX Adapter
@@ -78,4 +80,34 @@ New posts also appears in SNS by "misp" user.
 For more MISP information, see the [MISP Automation API](https://github.com/MISP/misp-book/blob/master/automation/README.md)
 
 6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
+
+## Slack Integration
+
+If you already use Slack, S-TIP works with your Slack channel.
+
+1. Slack Settings
+
+* Create Slack Apps
+
+* Slack Bot Settings
+
+* Install to workspace
+
+* Create Bot user
+ Take a note the "Bot User OAuth Token" for the following step.
+
+* Deploy a Slack app on your Slack channel
+
+2. S-TIP Settings
+
+* Log in to S-TIP SNS with admin user
+
+* Click "SNS Configure"
+
+* Scroll down and input your "Bot User OAuth Token"
+
+* Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. Private channel is also acceptable.
+
+* Scroll up to the top of page and click "Reboot Slack Thread"
+
 
