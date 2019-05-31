@@ -87,27 +87,49 @@ If you already use Slack, S-TIP works with your Slack channel.
 
 1. Slack Settings
 
-* Create Slack Apps
+1-1. Create Slack Apps
 
-* Slack Bot Settings
+ Visit https://api.slack.com/apps and click "Create New App", then create a Slack app.
 
-* Install to workspace
+1-2. Slack Bot Settings
 
-* Create Bot user
- Take a note the "Bot User OAuth Token" for the following step.
+ Pull down "Install your app to your workspace", click "Permission Scope", and select "chat:write:bot" on "Select Permission Scopes". Then save the changes.
 
-* Deploy a Slack app on your Slack channel
+1-3. Install to workspace
+
+Scroll up and click "Install App to Workspace". Slack will provide OAuth Access Token.
+
+**Note: ** This token is NOT for required for following step.
+
+1-4. Create Bot user
+
+ Clink "Bot Users" in menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
+
+1-5. Reinstall
+
+Click "Reinstall" from "OAuth & Permission" menu. Take a note the **"Bot User OAuth Token"** for the following step.
+
+1-6. Deploy a Slack app on your Slack channel
+
+On your Slack channel that you want to integrate, Click "Show Channel details" icon. Then pull down "Apps" and add app that you have created above.
 
 2. S-TIP Settings
 
-* Log in to S-TIP SNS with admin user
+2-1. Log in to S-TIP SNS with admin user
 
-* Click "SNS Configure"
+2-2. Click "SNS Configure". Scroll down and input your **Bot User OAuth Token** on "Slack Bot Token" field.
 
-* Scroll down and input your "Bot User OAuth Token"
+2-3. Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. Private channel is also acceptable. 
+Save the changes.
 
-* Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. Private channel is also acceptable.
+2-4. Scroll up to the top of page and click "Reboot Slack Thread".
 
-* Scroll up to the top of page and click "Reboot Slack Thread"
+3. Running
 
+3-1. S-TIP to Slack
 
+When you create new post on S-TIP, new message appears to your Slack channel.
+
+3-2. Slack to S-TIP
+
+When you create new message on Slack, new post appears to your S-TIP SNS instance.
