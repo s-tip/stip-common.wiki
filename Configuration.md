@@ -12,22 +12,14 @@
 
 This configuration enables RS to collect CTI from AlienVault OTX and automatically create new posts in SNS.
 
+![OTX_adapter](https://github.com/s-tip/stip-common/blob/images/otx_adapter.PNG)
+
 1. Create user accounts at [AlienVault OTX](https://otx.alienvault.com) and get API KEY in advance.
 
-2. Click Configuration -> User in RS menu and Create New User, "alienvault_otx". Don't check "Admin", then click "Create" button.
-
-3. Click Configuration -> Community in RS menu and select Community Configuration, "AlienVault OTX". Then input the following URL into "Webhooks Configuration".
-
-```https://localhost/feeds/webhook/alienvault_otx```
-
-  Then click "Add" button. 
-
-  This setting creates new posts in SNS via webhook when RS receives new STIX from OTX.
-
-4. Click Adapter -> "AlienVault OTX" in RS menu, then
+2. Click Adapter -> "AlienVault OTX" in RS menu, then
     1. Input your API KEY.
     2. Select the Community as "AlienVault OTX".
-    3. Select the Uploader as "alienvault_otx".
+    3. Select the Uploader as "alienvaultotx".
     4. Click "Modify" button. Input the time to "From this timedate" field (We recommend 1 week ago), then click "Start".
     5. Click "List" in RS menu and confirm that Seamless - Threat Intelligence Platform receives some STIX from "AlienVault OTX". New posts also appears in SNS by "alienvault_otx" user.
     6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
@@ -36,21 +28,13 @@ This configuration enables RS to collect CTI from AlienVault OTX and automatical
 
 This configuration enables RS to collect CTI from existing [MISP](https://www.misp-project.org/) instance and automatically create new posts in SNS.
 
-1. Create user accounts at MISP and get API KEY (Authkey) in advance.
+![misp_adapter](https://github.com/s-tip/stip-common/blob/images/misp_adapter.PNG)
 
-2. Click Configuration -> User in RS menu and Create New User, "misp". Don't check "Admin", then click "Create" button.
+1. Create user accounts on your MISP instance and get API KEY (Authkey) in advance.
 
-3. Click Configuration -> Community in RS menu and select Community Configuration, "MISP". Then input the following URL into "Webhooks Configuration". 
-
-```https://localhost/feeds/webhook/misp```
-
-Then click "Add" button. 
-
-This setting creates new posts in SNS via webhook when RS receives new STIX from MISP.
-
-4. Click Adapter -> "MISP" in RS menu and 
-    1. Input the URL of all events in MISP with JSON query format. 
-```http://[your MISP url]/events/xml/download.json```
+2. Click Adapter -> "MISP" in RS menu and 
+    1. Input the URL of MISP. (e.g. http://10.0.1.2/)
+    ```http://[your MISP url]/```
     2. Input your API KEY.
     3. Input Identity of MISP instance (e.g. my_MISP)
     4. Select the Community as "MISP".
@@ -61,11 +45,11 @@ This setting creates new posts in SNS via webhook when RS receives new STIX from
 
     (Tips) If you leave the space blank, RS imports all MISP events.
 
-5. Then Click "List" in RS menu and confirm that S-TIP receives some STIX from "MISP".
+3. Then Click "List" in RS menu and confirm that S-TIP receives some STIX from "MISP".
     New posts also appears in SNS by "misp" user.
     For more MISP information, see the [MISP Automation API](https://github.com/MISP/misp-book/blob/master/automation/README.md)
 
-6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
+4. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
 
 ## Slack Integration
 
