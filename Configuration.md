@@ -4,6 +4,8 @@
 
 [Slack Integration](#slack-integration)
 
+[User Management](#user-management)
+
 [TAXII Client](https://github.com/s-tip/stip-common/wiki/TAXII-Client)
 
 ## AlienVault OTX Adapter
@@ -103,3 +105,47 @@ If you already use Slack, S-TIP works with your Slack channel.
  When you create new post on S-TIP, new message appears to your Slack channel.
     2. Slack to S-TIP
  When you create new message on Slack, new post appears to your S-TIP SNS instance.
+
+## User Management
+### Create New User
+ 1. Login to RS and Click Configuration -> Users in menu.
+
+![RS_CreateNewUSer](https://github.com/s-tip/stip-common/blob/images/RS_CreateNewUser.PNG)
+
+ 2. Fill Username and set password. Screen Name is a display name in UI (optional).
+
+ 3. Then click Create button.
+
+### User Account Settings
+ 1. Login to SNS and click pull down button near your username (on the right of "admin" in image below). 
+
+    Then click "Account Settings".
+
+ ![SNS Account Setting](https://github.com/s-tip/stip-common/blob/images/SNS%20Account%20Setting.PNG)
+
+ 2. Set your profile, picture, and password. 
+
+### Built-in User Accounts
+ Following users are system built-in accounts. 
+ 
+ Note: These user's password are automatically set the same as admin's.
+
+* admin
+
+    An user with administrative privileges on S-TIP.
+
+* anonymous
+
+    When an user create a new post with "anonymous", the post owner will be this user.
+
+* gv_concierge
+
+    Chat bot. When an user create a new post, gv_concierge searches related CTI in S-TIP and comment to the post.
+
+* alienvaultotx, misp, slack
+
+    These users are prepared for integration with third party platform.
+
+* na (Not Available)
+
+    A STIX file is not combined with any S-TIP user in some reason, this user will be used.
