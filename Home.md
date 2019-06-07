@@ -68,6 +68,8 @@ User creates a new post with Title/Content/Attachment files(e.g. csv of indicato
 
 #### Third Party Tool Integration
 
+* MISP (Malware Information Sharing Platform)
+* Slack
 * JIRA
 
 ### 3. GV (Graph View)
@@ -83,5 +85,4 @@ When the user select a specific STIX, S-TIP automatically searches related STIX 
 
 ## Future Work
 * Migration to Python 3.x
-* Slack integration
 * TAXII 2.x support
