@@ -1,6 +1,6 @@
 [AlienVault OTX Adapter](#alienvault_otx_adapter)
 
-[MISP Adapter](#misp_adapter)
+[MISP Adapter](#misp-adapter)
 
 [Slack Integration](#slack-integration)
 
@@ -24,7 +24,7 @@ This configuration enables RS to collect CTI from AlienVault OTX and automatical
     5. Click "List" in RS menu and confirm that Seamless - Threat Intelligence Platform receives some STIX from "AlienVault OTX". New posts also appears in SNS by "alienvault_otx" user.
     6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
 
-## MISP Adapter
+## MISP-Adapter
 
 This configuration enables RS to collect CTI from existing [MISP](https://www.misp-project.org/) instance and automatically create new posts in SNS.
 
