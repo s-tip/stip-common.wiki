@@ -33,6 +33,10 @@ RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1
 * MISP
 * iSIGHTPartners
 
+#### DHS AIS Support
+
+S-TIP TAXII Client supports for receiving STIX from DHS AIS (Automated Indicator Sharing) program.
+
 #### REST API
 
 See the [REST API](https://github.com/s-tip/stip-common/wiki/REST-API).
