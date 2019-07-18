@@ -25,8 +25,9 @@ This configuration enables RS to collect CTI from AlienVault OTX and automatical
     6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
 
 ## MISP-Adapter
+### Import from MISP
 
-This configuration enables RS to collect CTI from existing [MISP](https://www.misp-project.org/) instance and automatically create new posts in SNS.
+This configuration enables S-TIP to collect CTI from existing [MISP](https://www.misp-project.org/) instance and automatically create new posts in S-TIP SNS.
 
 ![misp_adapter](https://github.com/s-tip/stip-common/blob/images/misp_adapter.PNG)
 
@@ -50,6 +51,23 @@ This configuration enables RS to collect CTI from existing [MISP](https://www.mi
     For more MISP information, see the [MISP Automation API](https://github.com/MISP/misp-book/blob/master/automation/README.md)
 
 4. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
+
+S-TIP currently collects CTI Elements from following MISP attribute categories.
+* md5
+* sha1
+* sha256
+* sha512
+* url
+* hostname
+* domain
+* ip-dst
+* email-src
+* email-subject
+
+### Export to MISP
+Configuration above also enables S-TIP creating new Event on MISP.
+
+In S-TIP SNS, click "MISP" in a post then a new Event will be created on your MISP instance.
 
 ## Slack Integration
 
