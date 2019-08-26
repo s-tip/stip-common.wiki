@@ -75,6 +75,8 @@ User creates a new post with Title/Content/Attachment files(e.g. csv of indicato
 * MISP (Malware Information Sharing Platform)
 * Slack
 * JIRA
+* Splunk
+* Phantom
 
 ### 3. GV (Graph View)
 
