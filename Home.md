@@ -2,7 +2,7 @@
 
 **S**eamless **T**hreat **I**ntelligence **P**latform enables better incident response and information sharing, which brings down barriers among separate practices of CTI sharing.
 
-S-TIP is built around a very simple, but extremely powerful concept - Convert whatever CTI into a STIX file or a set of STIX files, send them around, and create different views dynamically from those STIX file.
+S-TIP is built around a very simple, but extremely powerful concept - Convert whatever CTI into a STIX file or a set of STIX files, send them around, and create different views dynamically from those STIX files.
 
 ## STIX/TAXII Support
 * STIX 1.1/1.2/2.0
