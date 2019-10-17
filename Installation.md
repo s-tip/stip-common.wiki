@@ -4,7 +4,7 @@ Works with
 
 * Python 2.7
 * MySQL 5.7+
-* MongoDB 3.x
+* MongoDB 3.4+
 * web server
 
 The following installation process is for Ubuntu 16.04 LTS or higher.
@@ -51,44 +51,30 @@ $ sudo ./setup_common.sh
 $ sudo ./setup_rs.sh
 ```
 
-#### for Ubuntu 16: 
+#### For Ubuntu 16: 
 
 During installation, you are asked to set password for MySQL root. Set "root" as password at installation process.
 
 (We recommend to change the password after all installation process)
 
-#### for Ubuntu 18: 
+#### For libssl1.1 configuration:
 
-During installation, you are **not** asked to set password for MySQL root. MySQL set random password. After installation, change the password to "root" with following command:
+During installation, you are asked to select Yes or No with the following message.
 
-
- ```
- $ sudo mysql_secure_installation
- [sudo] password for stip:
-
- Securing the MySQL server deployment.
-
- Connecting to MySQL using a blank password.
-
- VALIDATE PASSWORD PLUGIN can be used to test passwords
- and improve security. It checks the strength of password
- and allows the users to set only those passwords which are
- secure enough. Would you like to setup VALIDATE PASSWORD plugin?
- ```
-
-**Don't** setup VALIDATE PASSWORD plugin.
+Select **Yes** for restarting services automatically.
 
 ```
- Press y|Y for Yes, any other key for No: n
- Please set the password for root here.
-
- New password:
- ```
- Then input "root".
-
-(We recommend to change the password after all installation process)
-
-Either is fine in other MySQL settings.
+Configuring libssl1.1:amd64
+                                                                                                                  x
+There are services installed on your system which need to be restarted when certain libraries, such as libpam,   x
+libc, and libssl, are upgraded. Since these restarts may cause interruptions of service for the system, you      x
+will normally be prompted on each upgrade for the list of services you wish to restart.  You can choose this     x
+option to avoid being prompted; instead, all necessary restarts will be done for you automatically so you can    x
+avoid being asked questions on each library upgrade.                                                             x
+                                                                                                                 x
+Restart services during package upgrades without asking?
+<Yes> <No>
+```
 
 ## Initialize databases
 
