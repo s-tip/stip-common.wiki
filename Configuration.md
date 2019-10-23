@@ -4,6 +4,8 @@
 
 [Slack Integration](#slack-integration)
 
+[Splunk Integration](#splunk-integration)
+
 [User Management](#user-management)
 
 [TAXII Client](https://github.com/s-tip/stip-common/wiki/TAXII-Client)
@@ -103,10 +105,61 @@ If you already use Slack, S-TIP works with your Slack channel.
     4. Scroll up to the top of page and click "Reboot Slack Thread".
 
 3. Running
-    1. S-TIP to Slack
- When you create new post on S-TIP, new message appears to your Slack channel.
-    2. Slack to S-TIP
- When you create new message on Slack, new post appears to your S-TIP SNS instance.
+  1. S-TIP to Slack
+      When you create new post on S-TIP, new message appears to your Slack channel.
+  2. Slack to S-TIP
+      When you create new message on Slack, new post appears to your S-TIP SNS instance.
+
+## Splunk Integration 
+
+If you already use Splunk, check the logs with CTI in your organization.
+
+1. Splunk Setting
+
+    Check the REST API access on your Splunk instance is enabled. 
+
+    https://docs.splunk.com/Documentation/Splunk/latest/RESTREF/RESTprolog
+
+    Then enable SSL (HTTPS) in Splunk Web in "Server Settings >> General Settings".
+
+2. S-TIP SNS Setting
+    1. Login to SNS and pull down menu near the username, then click "Account Settings".
+
+    2. Fill the form as follows:
+    * Splunk Host
+
+      your Splunk instance host. (e.g. 192.168.1.2)
+    * Splunk API Port
+
+      Default port is 8089.
+    * Splunk Web Port
+
+      Default port is 8000.
+    * Splunk Username/Password
+
+      Username/Password for your Splunk instance (e.g. admin).
+    * Splunk Scheme
+
+      Default Scheme is https.
+    * Splunk Query
+
+      Input the Splunk search query.
+      
+      Full search: 
+
+      ``` search %s ```
+
+      or specify sourcetypes and fields as follows:
+
+      ``` search sourcetype="squid:access" OR sourcetype="isc:bind:query" | search dest_ip=%s OR query=%s ```
+
+3. Check your logs with CTI (Sighting)
+
+      Open the post in SNS and click "Sighting" button.
+
+      "Splunk Sighting Results" will open and show the search result of Indicators.
+      
+      Check more detail in Splunk Web UI with clicking "Check" button.
 
 ## User Management
 ### Create New User
