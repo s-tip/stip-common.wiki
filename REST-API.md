@@ -6,19 +6,23 @@ S-TIP RS provides REST API. You can access to STIX (XML or JSON) data via API.
 | ---- | ---- | ---- |
 | GET  | /api/v1/stix_files | Get STIX file list. |
 | POST | /api/v1/stix_files | Add STIX file. |
+| DELETE| /api/v1/stix_files_package_id/<package_id> | Delete STIX file. |
+| DELETE| /api/v1/stix_files/<mongo_id> | Delete STIX file. |
 | GET  | /api/v1/stix_files/&lt;id&gt; | Get STIX file information specified by **id**. |
 | GET  | /api/v1/stix_files/&lt;id&gt;/stix | Get STIX file contents specified by **id**. |
+| GET  | /api/v1/stix_files_package_id/<package_id>/stix | Get the stix content which you specify by **package_id**. |
+| GET  |  /api/v1/stix_files_package_id/<package_id>/related_packages | Get **related CTI** with a specified package_id from S-TIP database like graph view function. |
 | POST | /api/v1/stix_files_v2/&lt;observed_data_id&gt;/sighting | Add STIXv2 observed data specified by **observed_data_id**. |
 | GET  | /api/v1/sns/feeds | Get feed list in S-TIP SNS. |
 | GET  | /api/v1/sns/attaches | Get attachment file list in S-TIP SNS. |
 | GET  | /api/v1/sns/contents | Get post contents in S-TIP SNS. |
 
-## Example
+## Example 1. Add STIX File
 
 Python code below **add STIX file** example to S-TIP by following command:
 
 ```
-$ python post_stix.py https://[s-tip address]/:10001/api/v1/stix_files admin \
+$ python post_stix.py https://[s-tip address]:10001/api/v1/stix_files admin \
  [admin's api key] apt_test /tmp/test.xml
 ```
 
@@ -95,6 +99,38 @@ if __name__ == '__main__':
         print 'Success!'
         sys.exit(os.EX_OK)
 ```
+
+## Example 2. Delete STIX File
+
+This example deletes the specified STIX file and record from S-TIP Repository System Database.
+
+Python code below **delete STIX file** example to S-TIP by following command:
+
+```
+$ python delete_stix.py https://[s-tip address]:10001/api/v1/stix_files_package_id/<package_id> admin \
+ [admin's api key]
+```
+
+delete_stix.py file is located at "stip-rs/bin".
+
+## Example 3. Get Related CTI information
+
+GET /api/v1/stix_files_package_id/<package_id>/related_packages
+
+Response format is below.
+
+```
+[
+    {
+        "package_id":  ,
+        "package_name": ,
+        "exact":  3 (number of same value pair (integer)
+    },
+   ....
+]
+```
+
+If there are no related packages, this API returns [].
 
 ## HTTP response (Status Codes)
 
