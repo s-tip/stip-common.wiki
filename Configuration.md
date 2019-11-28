@@ -22,8 +22,8 @@ This configuration enables RS to collect CTI from AlienVault OTX and automatical
     1. Input your API KEY.
     2. Select the Community as "AlienVault OTX".
     3. Select the Uploader as "alienvaultotx".
-    4. Click "Modify" button. Input the time to "From this timedate" field (We recommend 1 week ago), then click "Start".
-    5. Click "List" in RS menu and confirm that Seamless - Threat Intelligence Platform receives some STIX from "AlienVault OTX". New posts also appears in SNS by "alienvault_otx" user.
+    4. Click the "Modify" button. Input the time to "From this timedate" field (We recommend 1 week ago), then click "Start".
+    5. Click "List" in RS menu and confirm that Seamless - Threat Intelligence Platform receives some STIX from "AlienVault OTX". New posts also appear in SNS created by "alienvault_otx" user.
     6. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
 
 ## MISP-Adapter
@@ -41,16 +41,16 @@ This configuration enables S-TIP to collect CTI from existing [MISP](https://www
     2. Input your API KEY.
     3. Input Identity of MISP instance (e.g. my_MISP)
     4. Select the Community as "MISP".
-    5. Select the Uploader as "misp". Then click "Modify" button.
-    6. Each MISP event has a "Published" field. If you want to import only published event, check "Published Only".
-    7. Then click "Modify" button.
+    5. Select the Uploader as "misp". Then click the "Modify" button.
+    6. Each MISP event has a "Published" field. If you want to import only published events, check "Published Only".
+    7. Then click the "Modify" button.
     8. Input the time to "Start this date" and "End this date" field, then click "Start".
 
     (Tips) If you leave the space blank, RS imports all MISP events.
 
-3. Then Click "List" in RS menu and confirm that S-TIP receives some STIX from "MISP".
-    New posts also appears in SNS by "misp" user.
-    For more MISP information, see the [MISP Automation API](https://github.com/MISP/misp-book/blob/master/automation/README.md)
+3. Then click "List" in RS menu and confirm that S-TIP receives some STIX from "MISP".
+    New posts also appear in SNS by "misp" user.
+    For more MISP information, see the [MISP Automation API](https://github.com/MISP/misp-book/blob/master/automation/README.md).
 
 4. (optional) For automatic/scheduled operation, click "Detail" and create more configuration.
 
@@ -67,7 +67,7 @@ S-TIP currently collects CTI Elements from following MISP attribute categories.
 * email-subject
 
 ### Export to MISP
-Configuration above also enables S-TIP creating new Event on MISP.
+The configuration above also enables S-TIP creating new Events on MISP.
 
 In S-TIP SNS, click "MISP" in a post then a new Event will be created on your MISP instance.
 
@@ -87,28 +87,28 @@ If you already use Slack, S-TIP works with your Slack channel.
     3. Install to workspace
 
         Scroll up and click "Install App to Workspace". Slack will provide OAuth Access Token.
-        **Note:** This token is NOT required for following step.
+        **Note:** This token is NOT required for the following step.
 
     4. Create Bot user
-        Clink "Bot Users" in menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
+        Clink "Bot Users" in the menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
 
     5. Reinstall
-        Click "Reinstall" from "OAuth & Permission" menu. Take a note the **"Bot User OAuth Token"** for the following step.
+        Click "Reinstall" from the "OAuth & Permission" menu. Take a note of the **"Bot User OAuth Token"** for the following step.
 
     6. Deploy a Slack app on your Slack channel
-        On your Slack channel that you want to integrate, Click "Show Channel details" icon. Then pull down "Apps" and add app that you have created above.
+        On your Slack channel that you want to integrate, Click the "Show Channel details" icon. Then pull down "Apps" and add an app that you have created above.
 
 2. S-TIP Settings
     1. Log in to S-TIP SNS with admin user.
-    2. Click "SNS Configure". Scroll down and input your **Bot User OAuth Token** on "Slack Bot Token" field.
-    3. Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. Private channel is also acceptable. Save the changes.
-    4. Scroll up to the top of page and click "Reboot Slack Thread".
+    2. Click "SNS Configure". Scroll down and input your **Bot User OAuth Token** on the "Slack Bot Token" field.
+    3. Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. The private channel is also acceptable. Save the changes.
+    4. Scroll up to the top of the page and click "Reboot Slack Thread".
 
 3. Running
   1. S-TIP to Slack
-      When you create new post on S-TIP, new message appears to your Slack channel.
+      When you create a new post on S-TIP, a new message appears to your Slack channel.
   2. Slack to S-TIP
-      When you create new message on Slack, new post appears to your S-TIP SNS instance.
+      When you create a new message on Slack, a new post appears to your S-TIP SNS instance.
 
 ## Splunk Integration 
 
@@ -123,7 +123,7 @@ If you already use Splunk, check the logs with CTI in your organization.
     Then enable SSL (HTTPS) in Splunk Web in "Server Settings >> General Settings".
 
 2. S-TIP SNS Setting
-    1. Login to SNS and pull down menu near the username, then click "Account Settings".
+    1. Login to SNS and pull-down menu near the username, then click "Account Settings".
 
     2. Fill the form as follows:
     * Splunk Host
@@ -131,10 +131,10 @@ If you already use Splunk, check the logs with CTI in your organization.
       your Splunk instance host. (e.g. 192.168.1.2)
     * Splunk API Port
 
-      Default port is 8089.
+      The default port is 8089.
     * Splunk Web Port
 
-      Default port is 8000.
+      The default port is 8000.
     * Splunk Username/Password
 
       Username/Password for your Splunk instance (e.g. admin).
@@ -155,24 +155,24 @@ If you already use Splunk, check the logs with CTI in your organization.
 
 3. Check your logs with CTI (Sighting)
 
-      Open the post in SNS and click "Sighting" button.
+      Open the post in SNS and click the "Sighting" button.
 
       "Splunk Sighting Results" will open and show the search result of Indicators.
       
-      Check more detail in Splunk Web UI with clicking "Check" button.
+      Check more detail in Splunk Web UI by clicking the "Check" button.
 
 ## User Management
 ### Create New User
- 1. Login to RS and Click Configuration -> Users in menu.
+ 1. Login to RS and Click Configuration -> Users in the menu.
 
-![RS_CreateNewUSer](https://github.com/s-tip/stip-common/blob/images/RS_CreateNewUser.PNG)
+![RS_CreateNewUser](https://github.com/s-tip/stip-common/blob/images/RS_CreateNewUser.PNG)
 
- 2. Fill Username and set password. Screen Name is a display name in UI (optional).
+ 2. Fill username and set a password. Screen Name is a display name in UI (optional).
 
- 3. Then click Create button.
+ 3. Then click the "Create" button.
 
 ### User Account Settings
- 1. Login to SNS and click pull down button near your username (on the right of "admin" in image below). 
+ 1. Login to SNS and click the pull-down button near your username (on the right of "admin" in the image below). 
 
     Then click "Account Settings".
 
@@ -181,26 +181,26 @@ If you already use Splunk, check the logs with CTI in your organization.
  2. Set your profile, picture, and password. 
 
 ### Built-in User Accounts
- Following users are system built-in accounts. 
+ The following users are system built-in accounts. 
  
- Note: These user's password are automatically set the same as admin's.
+ Note: These user's passwords are automatically set the same as admin's.
 
 * admin
 
-    An user with administrative privileges on S-TIP.
+    A user with administrative privileges on S-TIP.
 
 * anonymous
 
-    When an user create a new post with "anonymous", the post owner will be this user.
+    When a user creates a new post with "anonymous", the post owner will be this user.
 
 * gv_concierge
 
-    Chat bot. When an user create a new post, gv_concierge searches related CTI in S-TIP and comment to the post.
+    Chatbot. When a user creates a new post, gv_concierge searches related CTI in S-TIP and comments to the post.
 
 * alienvaultotx, misp, slack
 
-    These users are prepared for integration with third party platform.
+    These users are prepared for integration with the third-party platform.
 
 * na (Not Available)
 
-    A STIX file is not combined with any S-TIP user in some reason, this user will be used.
+    A STIX file is not combined with any S-TIP user for some reason, this user will be used.
