@@ -10,16 +10,16 @@ S-TIP RS provides REST API. You can access to STIX (XML or JSON) data via API.
 | DELETE| /api/v1/stix_files/<mongo_id> | Delete STIX file. |
 | GET  | /api/v1/stix_files/&lt;id&gt; | Get STIX file information specified by **id**. |
 | GET  | /api/v1/stix_files/&lt;id&gt;/stix | Get STIX file contents specified by **id**. |
-| GET  | /api/v1/stix_files_package_id/<package_id>/stix | Get the stix content which you specify by **package_id**. |
-| GET  |  /api/v1/stix_files_package_id/<package_id>/related_packages | Get **related CTI** with a specified package_id from S-TIP database like graph view function. |
+| GET  | /api/v1/stix_files_package_id/<package_id>/stix | Get the stix content that you specify by **package_id**. |
+| GET  |  /api/v1/stix_files_package_id/<package_id>/related_packages | Get **related CTI** with a specified package_id from the S-TIP database like graph view function. |
 | POST | /api/v1/stix_files_v2/&lt;observed_data_id&gt;/sighting | Add STIXv2 observed data specified by **observed_data_id**. |
-| GET  | /api/v1/sns/feeds | Get feed list in S-TIP SNS. |
-| GET  | /api/v1/sns/attaches | Get attachment file list in S-TIP SNS. |
-| GET  | /api/v1/sns/contents | Get post contents in S-TIP SNS. |
+| GET  | /api/v1/sns/feeds | Get a feed list in S-TIP SNS. |
+| GET  | /api/v1/sns/attaches | Get the attachment files list in S-TIP SNS. |
+| GET  | /api/v1/sns/contents | Get post content in S-TIP SNS. |
 
 ## Example 1. Add STIX File
 
-Python code below **add STIX file** example to S-TIP by following command:
+Python code below **adds STIX file** example to S-TIP by the following command:
 
 ```
 $ python post_stix.py https://[s-tip address]:10001/api/v1/stix_files admin \
@@ -43,7 +43,7 @@ import argparse
 # 2nd argument: username
 #  e.g. admin
 # 3rd argument: api_key
-#  You can get api_key by clicking "Hello, xxxx" area in S-TIP RS.
+#  You can get api_key by clicking the "Hello, xxxx" area in S-TIP RS.
 # 4th argument: community_name
 #  It is necessary to create community above in S-TIP RS in advance.
 #  e.g. api_test
@@ -102,9 +102,9 @@ if __name__ == '__main__':
 
 ## Example 2. Delete STIX File
 
-This example deletes the specified STIX file and record from S-TIP Repository System Database.
+This example deletes the specified STIX file and records from S-TIP Repository System Database.
 
-Python code below **delete STIX file** example to S-TIP by following command:
+Python code below **deletes STIX file** example to S-TIP by the following command:
 
 ```
 $ python delete_stix.py https://[s-tip address]:10001/api/v1/stix_files_package_id/<package_id> admin \
@@ -117,7 +117,7 @@ delete_stix.py file is located at "stip-rs/bin".
 
 GET /api/v1/stix_files_package_id/<package_id>/related_packages
 
-Response format is below.
+The response format is below.
 
 ```
 [
@@ -138,7 +138,7 @@ If there are no related packages, this API returns [].
 API returns 201 code if API execution succeeded.
 
 ### Error (Not 201)
-Below is status code 500 error example.
+Below is a status code 500 error example.
 ```
 Request Failed (500, duplicate package_id:s-tip:Package-190a016b-1dfa-4255-be7b-f855a7c0xxxx).
 ```
