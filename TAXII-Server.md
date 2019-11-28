@@ -1,6 +1,6 @@
 ## TAXII Server (with opentaxii)
 
-S-TIP run as a TAXII Server by installing [opentaxii](https://github.com/eclecticiq/OpenTAXII).
+S-TIP runs as a TAXII Server by installing [opentaxii](https://github.com/eclecticiq/OpenTAXII).
 
 This section describes opentaxii installation and link with S-TIP.
 
@@ -12,7 +12,7 @@ sudo ./setup_txs.sh
 
 ### Configuration
 
-Change TAXII server IP address from "10.0..." to your IP address in 3 files.
+Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
 
 * Modify `stip-txs/bin/taxii_server` file
 
@@ -62,15 +62,15 @@ Change TAXII server IP address from "10.0..." to your IP address in 3 files.
  user=stip
 ```
 
-* Create **collection** for TAXII Server
+* Create a **collection** for TAXII Server
 
 1. Log in to RS as admin user and click the menu "Configuration" -> "Taxii Server".
 
 2. Create new TAXII collection (e.g. "my_collection").
 
 3. Click "Detail" and choose **Information Sources** (e.g. s-tip-sns). 
-It is necessary that at least one STIX files are stored in S-TIP.
-This name is included in STIX file as "stix:InformationSource".
+At least one STIX files must be stored in S-TIP.
+This name is included in the STIX file as "stix:InformationSource".
 
 4. Click "Modify & Restart" button.
 
