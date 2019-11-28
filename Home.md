@@ -47,9 +47,9 @@ SNS is a practical interface of social media for users. It uses [bootcamp](https
 
 ![screenshot](https://github.com/s-tip/stip-common/raw/images/stip_oss_screenshot%E3%83%BC.PNG)
 
-Important to note is that there are both human CTI and System CTI in the same timeline.
+Important to note is that there are both Human CTI and System CTI in the same timeline.
 
-User creates a new post with Title/Content/Attachment files(e.g. csv of indicators)/TLP/Sharing Range. The post is automatically converted to a STIX file and accumulated into RS. 
+User creates a new post with Title/Content/Attachment files(e.g. CSV of indicators)/TLP/Sharing Range. The post is automatically converted to a STIX file and accumulated into RS. 
 
 #### CTI Element Extractor
 
@@ -84,8 +84,8 @@ GV is a CTI Graph Analytics View.
 
 It visualizes STIX as CTI connected graph. Nodes are STIX elements like Indicators/Observables/Threat Actors/TTPs/Exploit Targets/Course of Actions/Campaigns.
 
-When the user select a specific STIX, S-TIP automatically searches related STIX stored in RS and lists them. Related STIXs are linked to each other through thick links.
-(In the below diagram, Each STIX has the same IPv4 address as indicator). 
+When the user selects a specific STIX, S-TIP automatically searches related STIX stored in RS and lists them. Related STIXs are linked to each other through thick links.
+(In the below diagram, Each STIX has the same IPv4 address as an indicator). 
 
 ![GV](https://github.com/s-tip/stip-common/raw/images/gv_similarity_ipv4_with_2Campaign.png)
 
