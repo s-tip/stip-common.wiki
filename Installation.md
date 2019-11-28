@@ -24,7 +24,7 @@ Seamless Threat Intelligence Platform runs as **stip** user by default.
  $ sudo gpasswd -a stip adm
  ```
 
-Log out current user and log in as **stip** user.
+Log out the current user and log in as **stip** user.
 
 ## Install S-TIP common modules
 
@@ -81,7 +81,7 @@ Restart services during package upgrades without asking?
 During the message after "---- init MySQL ----", you will be asked to "Enter password" twice. 
 Input "root" as the password.
 
-The script will create initial db info.
+The script will create initial DB info.
 
 ## Restart apache2
 
@@ -97,9 +97,9 @@ Then you will be able to access RS login page.
 
 https://[yourIPaddress]:10001
 
-Login with username **admin** and password **admin**.
+Log in with username **admin** and password **admin**.
 
-We recommend to change the admin password. Change the password and login again.
+We recommend changing the admin password. Change the password and login again.
 
 Then you will see RS dashboard.
 
@@ -123,7 +123,7 @@ Then you will be able to access GV login page.
 
 https://[yourIPaddress]:10000
 
-You will log in as admin user automatically with SSO (Single Sign On).
+You will log in as admin user automatically with SSO (Single Sign-On).
 
 ![GV_dashboard.png](https://github.com/s-tip/stip-common/raw/images/STIP_GV_dashboard.PNG)
 
@@ -141,11 +141,11 @@ Then restart apache2 service:
  $ sudo service apache2 restart
  ```
 
-Then you will be able to access SNS login page.
+Then you will be able to access the SNS login page.
 
 https://[yourIPaddress]
 
-You will login as admin automatically with SSO (Single Sign On).
+You will log in as admin automatically with SSO (Single Sign-On).
 
 ![SNS_dashboard.png](https://github.com/s-tip/stip-common/raw/images/S-TIP_SNS_dashboard.PNG)
 
@@ -154,4 +154,4 @@ You will login as admin automatically with SSO (Single Sign On).
 If you want to add TAXII Server function, install [opentaxii](https://github.com/eclecticiq/OpenTAXII) and link from RS.
 See the [TAXII Server](https://github.com/s-tip/stip-common/wikis/TAXII-server).
 
-Congratulations! Let's move to [Tutorial](https://github.com/s-tip/stip-common/wikis/Tutorial) page.
+Congratulations! Let's move to the [Tutorial](https://github.com/s-tip/stip-common/wikis/Tutorial) page.
