@@ -4,7 +4,7 @@
 
 * Log in to SNS.
 
-* Click "New" and modify a title (auto fill)
+* Click "New" and modify a title (auto-fill)
 
 * Input content as follows:
 ```
@@ -26,7 +26,7 @@ I share my test CTI:
 
 * (Tips) Anonymous Post
 
-　If you check "Post as Anonymous", the post will be created by Anonymous user. Default is unchecked.
+　If you check "Post as Anonymous", the post will be created by Anonymous user. It is not checked by default.
 
 * Then click "Post"
 
@@ -34,7 +34,7 @@ I share my test CTI:
 
 ![CTI Element Extractor](https://github.com/s-tip/stip-common/raw/images/STIP_CTIEE.PNG)
 
-Your post will be appeared on top of feed. You can view the post by clicking title and
+Your post will appear on top of the feed. You can view the post by clicking the title and
 - Download STIX/CSV/PDF (these files are automatically generated)
 - Download attachment files (if attached)
 - View in GV
@@ -45,17 +45,17 @@ Your post will be appeared on top of feed. You can view the post by clicking tit
 
 ### Upload STIX File
 
-* Log in to RS and click "Upload" in menu.
+* Log in to RS and click "Upload" in the menu.
 
 ![Upload STIX](https://github.com/s-tip/stip-common/blob/images/RS_upload_STIX.PNG)
 
 * Choose "Community" for the STIX file that you are going to upload. In general, you had better give a "Community" name as CTI source. You can create new Community (e.g. "test community") by clicking "Configuration" -> "Community" in menu.
 
-* Choose STIX file.
+* Choose the STIX file.
 
-* Enter package name if you want to name it. If you leave it blank, title will be set with STIX title. Then click "Upload".
+* Enter the package name if you want to name it. If you leave it blank, the title will be set with the STIX title. Then click "Upload".
 
-* Click "List" in RS menu and confirm the uploaded STIX is listed.
+* Click "List" in the RS menu and confirm the uploaded STIX is listed.
 
 ### More Information
 
