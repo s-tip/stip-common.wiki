@@ -69,7 +69,7 @@ Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
 2. Create new TAXII collection (e.g. "my_collection").
 
 3. Click "Detail" and choose **Information Sources** (e.g. s-tip-sns). 
-At least one STIX files must be stored in S-TIP.
+At least one STIX file must be stored in S-TIP.
 This name is included in the STIX file as "stix:InformationSource".
 
 4. Click "Modify & Restart" button.
