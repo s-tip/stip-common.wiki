@@ -10,7 +10,7 @@ This section describes TAXII Client configuration.
 
 2. Input "Create or Modify TAXII Client Setting" form.
 
-If S-TIP TAXII Server is running on "10.0.3.100:9000", following is an example:
+If S-TIP TAXII Server is running on "10.0.3.100:9000", the following is an example:
 
 | field | example |
 | ---- | ---- |
@@ -27,7 +27,7 @@ If S-TIP TAXII Server is running on "10.0.3.100:9000", following is an example:
 
 Uncheck "Use Certificate Authentication"/"Use SSL"/"Push on Adding Files".
 
-Login ID/Password are the same as S-TIP RS Login ID/Password.
+Login ID and password are the same as S-TIP RS.
 
-3. Click "Create or Modify" button.
+3. Click the "Create or Modify" button.
 
