@@ -9,8 +9,9 @@ S-TIP Docker image includes RS, GV, and SNS.
 
 ## Pull S-TIP Docker Image
 
+Pull the image from DockerHub.
 ```
-$ docker pull ykoji8681/stip
+$ docker pull ykoji8681/stip:latest
 ```
 
 ## Run docker-compose
