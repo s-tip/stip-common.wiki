@@ -11,7 +11,7 @@ The following installation process is for Ubuntu 16.04 LTS or higher.
 
 ## Create user "stip"
 
-Seamless Threat Intelligence Platform runs as **stip** user by default.
+S-TIP runs as **stip** user by default.
 
 * create user & add to "stip" group
  ```
@@ -79,13 +79,13 @@ Restart services during package upgrades without asking?
 ## Initialize databases
 
 During the message after "---- init MySQL ----", you will be asked to "Enter password" twice. 
-Input "root" as the password.
+Input "**root**" as the initial password.
 
 The script will create initial DB info.
 
 ## Restart apache2
 
-Seamless Threat Intelligence Platform uses 443, 10000, 10001 ports by default.
+S-TIP uses 443, 10000, 10001 ports by default.
 
 Restart apache2 service:
 
