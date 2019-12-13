@@ -2,7 +2,7 @@
 
 Works with
 
-* Python 2.7
+* Python 3.6+
 * MySQL 5.7+
 * MongoDB 3.4+
 * web server
