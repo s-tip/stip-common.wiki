@@ -1,6 +1,6 @@
 ## Tutorial
 
-### Create New Post
+### 1. Create New Post
 
 * Log in to SNS.
 
@@ -43,7 +43,7 @@ Your post will appear on top of the feed. You can view the post by clicking the 
 
 ![New Post](https://github.com/s-tip/stip-common/raw/images/STIP_newpost.PNG)
 
-### Upload STIX File
+### 2. Upload STIX File
 
 * Log in to RS and click "Upload" in the menu.
 
@@ -57,6 +57,6 @@ Your post will appear on top of the feed. You can view the post by clicking the 
 
 * Click "List" in the RS menu and confirm the uploaded STIX is listed.
 
-### More Information
+### 3. More Information
 
 [Configure](https://github.com/s-tip/stip-common/wiki/Configuration) S-TIP for the next step.
