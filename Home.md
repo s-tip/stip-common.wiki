@@ -90,4 +90,5 @@ When the user selects a specific STIX, S-TIP automatically searches related STIX
 ![GV](https://github.com/s-tip/stip-common/raw/images/gv_similarity_ipv4_with_2Campaign.png)
 
 ## Future Work
+* STIX 2.1 support
 * TAXII 2.x support
