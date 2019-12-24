@@ -114,6 +114,10 @@ If you already use Slack, S-TIP works with your Slack channel.
     2. Slack to S-TIP
       * When you create a new message on Slack, a new post appears to your S-TIP SNS instance.
 
+4. Modify S-TIP Setting
+    1. Modifying "OAuth Token" requires "Reboot Slack Thread".
+    2. Only Modifying "Slack Bot Channel" doesn't require "Reboot Slack Thread".
+
 ## Splunk Integration 
 
 If you already use Splunk, check the logs with CTI in your organization.
