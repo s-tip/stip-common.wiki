@@ -90,12 +90,15 @@ If you already use Slack, S-TIP works with your Slack channel.
         **Note:** This token is NOT required for the following step.
 
     4. Create Bot user
-        Clink "Bot Users" in the menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
+
+        Click "Bot Users" in the menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
 
     5. Reinstall
+
         Click "Reinstall" from the "OAuth & Permission" menu. Take a note of the **"Bot User OAuth Token"** for the following step.
 
     6. Deploy a Slack app on your Slack channel
+
         On your Slack channel that you want to integrate, Click the "Show Channel details" icon. Then pull down "Apps" and add an app that you have created above.
 
 2. S-TIP Settings
@@ -105,10 +108,11 @@ If you already use Slack, S-TIP works with your Slack channel.
     4. Scroll up to the top of the page and click "Reboot Slack Thread".
 
 3. Running
-  1. S-TIP to Slack
-      When you create a new post on S-TIP, a new message appears to your Slack channel.
-  2. Slack to S-TIP
-      When you create a new message on Slack, a new post appears to your S-TIP SNS instance.
+    1. S-TIP to Slack
+      * When you create a new post on S-TIP, a new message appears to your Slack channel.
+
+    2. Slack to S-TIP
+      * When you create a new message on Slack, a new post appears to your S-TIP SNS instance.
 
 ## Splunk Integration 
 
