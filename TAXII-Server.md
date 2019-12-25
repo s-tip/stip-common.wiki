@@ -22,7 +22,7 @@ Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
  export OPENTAXII_CONFIG=/opt/s-tip/txs/conf/config.yaml
  export DJANGO_SETTINGS_MODULE=ctirs.settings
 
- gunicorn opentaxii.http:app --bind 10.0.3.100:9000 --daemon <- Change "10.0.3.100" to your IP Address
+ gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --daemon <- Change "10.0.3.100" to your IP Address
  ```
 
 * Modify `/opt/s-tip/txs/conf/config.yaml` file
@@ -36,12 +36,12 @@ Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
  :
 ```
 
-* Modify `/etc/supervisor/conf.d/stip-taxii-server.conf` file
+* Modify `/etc/supervisor/conf.d/stip-taxii-server.ini` file
  
 ```
  [program:stip-taxii-server]
  command =
-    gunicorn opentaxii.http:app
+    gunicorn3 opentaxii.http:app
         --bind 10.0.3.100:9000 <- Change "10.0.3.100" to your IP Address
         --workers 1
         --log-level info
