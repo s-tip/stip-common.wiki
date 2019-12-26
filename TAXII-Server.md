@@ -77,8 +77,10 @@ This name is included in the STIX file as "stix:InformationSource".
 * Start supervisor service
 
 ```
-sudo supervisorctl restart all
+sudo supervisord -c /etc/supervisor/supervisord.conf
+supervisorctl restart all
 ```
+Use [initscripts](https://github.com/Supervisor/initscripts/blob/master/ubuntu) for autostart supervisord.
 
 * Check gunicorn & supervisor service
 
