@@ -77,19 +77,21 @@ This name is included in the STIX file as "stix:InformationSource".
 * Start supervisor service
 
 ```
-sudo service supervisor restart
+sudo supervisorctl restart all
 ```
 
 * Check gunicorn & supervisor service
 
  Example:
  ```
-$ ps aux |grep gunicorn
-stip     19782  5.3  0.5  63080 21472 ?        S    01:21   0:00 /usr/bin/python /usr/bin/gunicorn opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300
-stip     19788 20.6  2.3 202772 96732 ?        S    01:21   0:00 /usr/bin/python /usr/bin/gunicorn opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300
-stip     19792  0.0  0.0  13136  1044 pts/0    S+   01:21   0:00 grep --color=auto gunicorn
+$ ps aux |grep gunicorn3
+stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8546  0.4  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8914  0.0  0.0  13136   984 pts/1    S+   10:15   0:00 grep --color=auto gunicorn
 
 $ ps aux |grep supervisor
-root     19755  0.0  0.5  65380 21828 ?        Ss   01:21   0:00 /usr/bin/python /usr/bin/supervisord -n -c /etc/supervisor/supervisord.conf
-stip     19798  0.0  0.0  13136  1008 pts/0    S+   01:36   0:00 grep --color=auto supervisor
- ```
+stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8546  0.3  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8966  0.0  0.0  13136  1060 pts/1    S+   10:17   0:00 grep --color=auto supervisor
+root     12814  0.0  0.5  77404 21400 ?        Ss   Dec25   0:09 /usr/bin/python3 /usr/local/bin/supervisord
+```
