@@ -80,7 +80,6 @@ This name is included in the STIX file as "stix:InformationSource".
 sudo supervisord -c /etc/supervisor/supervisord.conf
 supervisorctl restart all
 ```
-Use [initscripts](https://github.com/Supervisor/initscripts/blob/master/ubuntu) for autostart supervisord.
 
 * Check gunicorn & supervisor service
 
@@ -96,4 +95,12 @@ stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python
 stip      8546  0.3  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
 stip      8966  0.0  0.0  13136  1060 pts/1    S+   10:17   0:00 grep --color=auto supervisor
 root     12814  0.0  0.5  77404 21400 ?        Ss   Dec25   0:09 /usr/bin/python3 /usr/local/bin/supervisord
+```
+
+* Autostart
+Use [initscripts](https://github.com/Supervisor/initscripts/blob/master/ubuntu) for autostart supervisord.
+
+```
+sudo vi /etc/init.d/supervisor
+sudo chmod +x /etc/init.d/supervisor
 ```
