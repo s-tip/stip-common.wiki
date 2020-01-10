@@ -62,6 +62,13 @@ Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
  user=stip
 ```
 
+TAXII Server works **HTTPS** by default.
+For http, remove the following lines.
+```
+        --keyfile /etc/supervisor/conf.d/cert/server.key
+        --certfile /etc/supervisor/conf.d/cert/server.crt
+```
+
 * Create a **collection** for TAXII Server
 
 1. Log in to RS as admin user and click the menu "Configuration" -> "Taxii Server".
