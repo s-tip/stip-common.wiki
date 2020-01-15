@@ -13,18 +13,18 @@ The following installation process is for Ubuntu 16.04 LTS or higher.
 
 S-TIP runs as **stip** user by default.
 
-* create user & add to "stip" group
+* create "stip" user & add it to "stip" group
  ```
  $ sudo adduser stip
  $ sudo adduser stip stip
  ```
-* add sudo/adm group
+* add "stip" user to "sudo"/"adm" groups
  ```
  $ sudo gpasswd -a stip sudo
  $ sudo gpasswd -a stip adm
  ```
 
-Log out the current user and log in as **stip** user.
+Log out the current user and log in as the "stip" user.
 
 ## Install S-TIP common modules
 
