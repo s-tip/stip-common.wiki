@@ -104,10 +104,30 @@ stip      8966  0.0  0.0  13136  1060 pts/1    S+   10:17   0:00 grep --color=au
 root     12814  0.0  0.5  77404 21400 ?        Ss   Dec25   0:09 /usr/bin/python3 /usr/local/bin/supervisord
 ```
 
-* Autostart
-Use [initscripts](https://github.com/Supervisor/initscripts/blob/master/ubuntu) for autostart supervisord.
+* Automatic start
+
+Following is an example on Ubuntu.
+
+1. Download [initscripts](https://gist.github.com/danmackinlay/176149) for supervisord.
+Then specify DAEMON_ARGS as "-c /etc/supervisor/supervisord.conf".
+
+2. Create supervisord script
 
 ```
-sudo vi /etc/init.d/supervisor
-sudo chmod +x /etc/init.d/supervisor
+sudo vi /etc/init.d/supervisord
+sudo chmod +x /etc/init.d/supervisord
+sudo update-rc.d supervisord defaults
+```
+
+3. Create systemd service
+
+```
+sudo vi /lib/systemd/system/supervisord.service
+```
+Specify "ExecStart=/etc/init.d/supervisord start".
+
+4. Enable service
+
+```
+sudo systemctl enable supervisord
 ```
