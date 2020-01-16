@@ -4,15 +4,15 @@ S-TIP runs as a TAXII Server by installing [opentaxii](https://github.com/eclect
 
 This section describes opentaxii installation and link with S-TIP.
 
-### Install S-TIP TXS (TAXII-Server)
+### 1. Install S-TIP TXS (TAXII-Server)
 
 ```
 sudo ./setup_txs.sh
 ```
 
-### Configuration
+### 2. Configuration
 
-Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
+Modify the TAXII server IP address from "10.0..." to your IP address in 3 files.
 
 * Modify `stip-txs/bin/taxii_server` file
 
@@ -46,20 +46,7 @@ Change the TAXII server IP address from "10.0..." to your IP address in 3 files.
         --workers 1
         --log-level info
         --log-file -
-        --timeout 300
-        --keyfile /etc/supervisor/conf.d/cert/server.key
-        --certfile /etc/supervisor/conf.d/cert/server.crt
-
- environment =
-        PYTHONPATH="/opt/s-tip/common/src:/opt/s-tip/rs/src:/opt/s-tip/txs/src",
-        OPENTAXII_CONFIG="/opt/s-tip/txs/conf/config.yaml",
-        DJANGO_SETTINGS_MODULE="ctirs.settings"
-
- stdout_logfile = /var/log/opentaxii.log
- redirect_stderr = true
- autostart = true
- autorestart = true
- user=stip
+:
 ```
 
 TAXII Server works **HTTPS** by default.
@@ -88,7 +75,7 @@ sudo supervisord -c /etc/supervisor/supervisord.conf
 supervisorctl restart all
 ```
 
-* Check gunicorn & supervisor service
+* Check gunicorn & supervisor processes
 
  Example:
  ```
@@ -104,30 +91,27 @@ stip      8966  0.0  0.0  13136  1060 pts/1    S+   10:17   0:00 grep --color=au
 root     12814  0.0  0.5  77404 21400 ?        Ss   Dec25   0:09 /usr/bin/python3 /usr/local/bin/supervisord
 ```
 
-* Automatic start
+### 3. Automatic Start
 
 Following is an example on Ubuntu.
 
-1. Download [initscripts](https://gist.github.com/danmackinlay/176149) for supervisord.
+* Create supervisord script
+
+Download example [initscripts](https://gist.github.com/danmackinlay/176149) for supervisord.
 Then specify DAEMON_ARGS as "-c /etc/supervisor/supervisord.conf".
-
-2. Create supervisord script
-
 ```
 sudo vi /etc/init.d/supervisord
 sudo chmod +x /etc/init.d/supervisord
 sudo update-rc.d supervisord defaults
 ```
 
-3. Create systemd service
-
+* Create supervisord service with systemd
 ```
 sudo vi /lib/systemd/system/supervisord.service
 ```
 Specify "ExecStart=/etc/init.d/supervisord start".
 
-4. Enable service
-
+* Enable supervisord service
 ```
 sudo systemctl enable supervisord
 ```
