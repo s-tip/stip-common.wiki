@@ -25,7 +25,7 @@ If you are using macOS/Windows, There is a problem that docker volumes don't wor
 
 ## Access to the Web GUI
 
-At first, you **must** access RS with てぇfollowing URL and change the default password.
+At first, you **must** access RS with the following URL and change the default password.
 
 * RS
 
