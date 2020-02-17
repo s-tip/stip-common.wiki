@@ -29,5 +29,9 @@ Uncheck "Use Certificate Authentication"/"Use SSL"/"Push on Adding Files".
 
 Login ID and password are the same as S-TIP RS.
 
+If you would like to connect to another TAXII Server which authenticate via crt, key file pair, check "Use Certificate Authentication".
+"Certificate" and "Private Key" text areas appears. Paste a content of '.crt' file into the Certificate textarea, and a content of '.key' file into "Private Key" textarea.
+
+
 3. Click the "Create or Modify" button.
 
