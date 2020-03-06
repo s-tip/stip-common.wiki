@@ -4,7 +4,7 @@ Works with
 
 * Python 3.6+
 * MySQL 5.7+
-* MongoDB 3.4+
+* MongoDB 4.0+
 * web server
 
 The following installation process is for Ubuntu 16.04 LTS or higher.
