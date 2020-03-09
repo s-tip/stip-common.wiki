@@ -1,4 +1,4 @@
-## TAXII Server (with opentaxii)
+## TAXII Server
 
 S-TIP runs as a TAXII Server by installing [opentaxii](https://github.com/eclecticiq/OpenTAXII).
 
@@ -10,9 +10,31 @@ This section describes opentaxii installation and link with S-TIP.
 sudo ./setup_txs.sh
 ```
 
-### 2. Configuration
+### 2. Create cert files
+Following commands are examples of creating self-signed certification, it is **insecure**.
 
-Modify the TAXII server IP address from "10.0..." to your IP address in 3 files.
+You should replace them for legitimate cert files if a secure connection is needed.
+
+```
+# create cert files
+openssl genrsa 2048 > server.key
+openssl req -new -key server.key > server.csr
+ (Input each information if needed)
+openssl x509 -days 3650 -req -signkey server.key < server.csr > server.crt
+
+# move cert files
+sudo mv server.key /etc/supervisor/conf.d/cert/
+sudo mv server.crt /etc/supervisor/conf.d/cert/
+
+# chmod / remove cert files
+sudo chmod 600 /etc/supervisor/conf.d/cert/server.key
+sudo chmod 600 /etc/supervisor/conf.d/cert/server.crt
+rm server.csr
+```
+
+### 3. Configuration
+
+Modify the IP address "192.168.0.1" to your TAXII server IP address in 3 files.
 
 * Modify `stip-txs/bin/taxii_server` file
 
@@ -22,13 +44,13 @@ Modify the TAXII server IP address from "10.0..." to your IP address in 3 files.
  export OPENTAXII_CONFIG=/opt/s-tip/txs/conf/config.yaml
  export DJANGO_SETTINGS_MODULE=ctirs.settings
 
- gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --daemon <- Change "10.0.3.100" to your IP Address
+ gunicorn3 opentaxii.http:app --bind 192.168.1.1:9000 --daemon <- Change "192.168.1.1" to your IP Address
  ```
 
 * Modify `/opt/s-tip/txs/conf/config.yaml` file
 
 ```
- domain: "10.0.3.100:9000"  <- Change "10.0.3.100" to your IP Address
+ domain: "192.168.1.1:9000"  <- Change "192.168.1.1" to your IP Address
  support_basic_auth: yes
 
  persistence_api:
@@ -42,7 +64,7 @@ Modify the TAXII server IP address from "10.0..." to your IP address in 3 files.
  [program:stip-taxii-server]
  command =
     gunicorn3 opentaxii.http:app
-        --bind 10.0.3.100:9000 <- Change "10.0.3.100" to your IP Address
+        --bind 192.168.1.1:9000 <- Change "192.168.1.1" to your IP Address
         --workers 1
         --log-level info
         --log-file -
@@ -58,7 +80,7 @@ For http, remove the following lines.
 
 * Create a **collection** for TAXII Server
 
-1. Log in to RS as admin user and click the menu "Configuration" -> "Taxii Server".
+1. Log in to RS (port 10001) as admin user and click the menu "Configuration" -> "Taxii Server".
 
 2. Create new TAXII collection (e.g. "my_collection").
 
@@ -80,13 +102,13 @@ supervisorctl restart all
  Example:
  ```
 $ ps aux |grep gunicorn3
-stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
-stip      8546  0.4  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 192.168.1.1:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8546  0.4  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 192.168.1.1:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
 stip      8914  0.0  0.0  13136   984 pts/1    S+   10:15   0:00 grep --color=auto gunicorn
 
 $ ps aux |grep supervisor
-stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
-stip      8546  0.3  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 10.0.3.100:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8543  0.0  0.5  61456 23724 ?        S    10:11   0:00 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 192.168.1.1:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
+stip      8546  0.3  2.7 319656 111360 ?       Sl   10:11   0:01 /usr/bin/python3 /usr/bin/gunicorn3 opentaxii.http:app --bind 192.168.1.1:9000 --workers 1 --log-level info --log-file - --timeout 300 --keyfile /etc/supervisor/conf.d/cert/server.key --certfile /etc/supervisor/conf.d/cert/server.crt
 stip      8966  0.0  0.0  13136  1060 pts/1    S+   10:17   0:00 grep --color=auto supervisor
 root     12814  0.0  0.5  77404 21400 ?        Ss   Dec25   0:09 /usr/bin/python3 /usr/local/bin/supervisord
 ```
