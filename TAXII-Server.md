@@ -34,7 +34,7 @@ rm server.csr
 
 ### 3. Configuration
 
-Modify the IP address "192.168.0.1" to your TAXII server IP address in 3 files.
+Modify the IP address "192.168.1.1" to your TAXII server IP address in 3 files.
 
 * Modify `stip-txs/bin/taxii_server` file
 
