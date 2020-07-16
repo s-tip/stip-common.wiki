@@ -1,14 +1,12 @@
 # Seamless Threat Intelligence Platform (S-TIP)
 
-**S**eamless **T**hreat **I**ntelligence **P**latform enables better incident response and information sharing, which brings down barriers among separate practices of CTI sharing.
+**S**eamless **T**hreat **I**ntelligence **P**latform enables better incident response and information sharing, which brings down barriers between separate practices of CTI sharing.
 
 S-TIP is built around a very simple, but extremely powerful concept - Convert whatever CTI into a STIX file or a set of STIX files, send them around, and create different views dynamically from those STIX files.
 
 ## STIX/TAXII Support
-* STIX 1.1/1.2/2.0
-* TAXII 1.1 Client/Server
-
-TAXII 2.0 compatibility is coming soon.
+* STIX 1.1/1.2/2.0/**2.1**
+* TAXII 1.1/**2.0/2.1** Client/Server
 
 ## S-TIP Architecture
 
@@ -88,7 +86,3 @@ When the user selects a specific STIX, S-TIP automatically searches related STIX
 (In the below diagram, Each STIX has the same IPv4 address as an indicator). 
 
 ![GV](https://github.com/s-tip/stip-common/raw/images/gv_similarity_ipv4_with_2Campaign.png)
-
-## Future Work
-* STIX 2.1 support
-* TAXII 2.x support
