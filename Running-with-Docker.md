@@ -7,14 +7,9 @@ S-TIP Docker image includes RS, GV, and SNS.
 
 [Install Docker-compose](https://docs.docker.com/compose/install/).
 
-## Pull S-TIP Docker Image
-
-Pull the image from DockerHub.
-```
-$ docker pull ykoji8681/stip:latest
-```
-
 ## Run docker-compose
+
+docker-compose pull a `seamlesstip/stip:latest` image on DockerHub. (see docker-compose.yml for details).
 
 ```
 $ git clone https://github.com/s-tip/stip-common.git
