@@ -1,6 +1,6 @@
 If you would like to custom S-TIP, feel like to change the sources.
 
-However if changed any `models.py` files (i.e. changed Database Filed Length) and/or changed const values, you have to run a migrate command `python manage.py makemigrasions`.
+However if changed any `models.py` files (i.e. changed Database Filed Length) and/or changed const values, you have to run a migrate command `python manage.py makemigrations`.
 
 
 Before you run `python manage.py`, you will have to set `PYTHONPATH` value.
@@ -12,7 +12,7 @@ export PYTHONPATH=/opt/s-tip/common/src:/opt/s-tip/rs/src:/opt/s-tip/sns/src:/op
 
 After that, move to bin directory (i.e. `/opt/s-tip/sns/bin`) run `python manage.py`.
 If manage.py usage appears, you can set `PYTHONPATH` successfully.
-If error messages appears, you should resolve why the error occurred (may be you use another python instance).
+If error messages appear, you should resolve why the error occurred (maybe you use another python instance).
 
 ```
 python manage.py makemigrations
