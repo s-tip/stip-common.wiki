@@ -109,8 +109,8 @@ S-TIP uses this token in the following step.
 Move to the Slack workspace, then open the channel that you want to integrate, click the "Show Channel details" icon. Then pull down "Apps" and add an app that you have created above.
 
 ### 2. S-TIP Settings
-* Log in to S-TIP SNS with admin user.
-* Click `SNS Configure`. Scroll down and input your **Bot User OAuth Token** on the `Slack Bot Token` field.
+* Log in to S-TIP SNS with **admin** user.
+* Click `Management` -> `SNS Config` in the menu. Scroll down and input your **Bot User OAuth Token** on the `Slack Bot Token` field.
 * Input channel name on `Slack Bot Channel` that you want to integrate with S-TIP. The private channel is also acceptable. Save the changes.
 * Scroll up to the top of the page and click `Reboot Slack Thread` button.
 
