@@ -72,51 +72,58 @@ The configuration above also enables S-TIP creating new Events on MISP.
 In S-TIP SNS, click "MISP" in a post then a new Event will be created on your MISP instance.
 
 ## Slack Integration
-
 If you already use Slack, S-TIP works with your Slack channel.
+S-TIP/Slack integration enables S-TIP can send a message on your Slack channel when you create a new post on S-TIP.
+Vice versa, when you create a new message on Slack, S-TIP receives it and shows as a new post in SNS timeline view.
 
-1. Slack Settings
-    1. Create Slack Apps
+At this time, S-TIP only works with **classic Slack apps**. (2020.09)
 
-        Visit https://api.slack.com/apps and click "Create New App", then create a Slack app.
+### Requirement
+Install slackclient>=2.8.2 pip module or update if you are using older version.
 
-    2. Slack Bot Settings
+### 1. Slack Settings
+#### 1-1. Create New Classic App
+Visit https://api.slack.com/authentication/migration#classic and click `Create a classic Slack App`.
 
-        Open "Install your app to your workspace" area and click "Permission Scope". Then select "chat:write:bot" on "Select Permission Scopes" in "Scopes" area. Save the changes.
+Enter the App Name and select your Slack Workspace.
 
-    3. Install to workspace
+#### 1-2. Slack Bot Settings
+Pull down `Add features and functionality` and click `Permissions`. Click `Add an OAuth Scope` and add the following permissions:
+* bot
+* chat:write:bot
+* chat:write:user
 
-        Scroll up and click "Install App to Workspace". Slack will provide OAuth Access Token.
-        **Note:** This token is NOT required for the following step.
+Then select `App Home` in `Features`, on the left side menu. Add Bot user settings from `Add Legacy Bot User`.
+* Display Name
+* Default User Name
 
-    4. Create Bot user
+This name appears in the timeline of Slack.
 
-        Click "Bot Users" in the menu. After creating Bot user, Pull down "Add features and functionality" and click "Permissions". And select "chat:write:user". Save the changes.
+#### 1-3. Install to workspace
+Click `Install your app to your workspace` in `Basic Information` in `Settings` menu. Then select `Add features and functionality` > `Permissions`.
 
-    5. Reinstall
+Take a note of the **Bot User OAuth Access Token** from `Add features and functionality` (It starts with "xoxb-").
+S-TIP uses this token in the following step.
 
-        Click "Reinstall" from the "OAuth & Permission" menu. Take a note of the **"Bot User OAuth Token"** for the following step.
+#### 1-4. Deploy a Slack app on your Slack channel
+Move to the Slack workspace, then open the channel that you want to integrate, click the "Show Channel details" icon. Then pull down "Apps" and add an app that you have created above.
 
-    6. Deploy a Slack app on your Slack channel
+### 2. S-TIP Settings
+* Log in to S-TIP SNS with admin user.
+* Click `SNS Configure`. Scroll down and input your **Bot User OAuth Token** on the `Slack Bot Token` field.
+* Input channel name on `Slack Bot Channel` that you want to integrate with S-TIP. The private channel is also acceptable. Save the changes.
+* Scroll up to the top of the page and click `Reboot Slack Thread` button.
 
-        On your Slack channel that you want to integrate, Click the "Show Channel details" icon. Then pull down "Apps" and add an app that you have created above.
+### 3. Running
+#### 3-1. S-TIP to Slack
+ * When you create a new post on S-TIP, a new message appears to your Slack channel.
 
-2. S-TIP Settings
-    1. Log in to S-TIP SNS with admin user.
-    2. Click "SNS Configure". Scroll down and input your **Bot User OAuth Token** on the "Slack Bot Token" field.
-    3. Input channel name on "Slack Bot Channel" that you want to integrate with S-TIP. The private channel is also acceptable. Save the changes.
-    4. Scroll up to the top of the page and click "Reboot Slack Thread".
+### 3-2. Slack to S-TIP
+ * When you create a new message on Slack, a new post appears to your S-TIP SNS timeline.
 
-3. Running
-    1. S-TIP to Slack
-      * When you create a new post on S-TIP, a new message appears to your Slack channel.
-
-    2. Slack to S-TIP
-      * When you create a new message on Slack, a new post appears to your S-TIP SNS instance.
-
-4. Modify S-TIP Setting
-    1. Modifying "OAuth Token" requires "Reboot Slack Thread".
-    2. Only Modifying "Slack Bot Channel" doesn't require "Reboot Slack Thread".
+### Modify S-TIP Setting
+ * When you modify "Bot User OAuth Token", it requires "Reboot Slack Thread".
+ * Only Modifying "Slack Bot Channel" doesn't require "Reboot Slack Thread".
 
 ## Splunk Integration 
 
