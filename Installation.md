@@ -162,3 +162,18 @@ If you want to add TAXII Server function, install [opentaxii](https://github.com
 See the [TAXII Server](https://github.com/s-tip/stip-common/wikis/TAXII-server).
 
 Congratulations! Let's move to the [Tutorial](https://github.com/s-tip/stip-common/wikis/Tutorial) page.
+
+## FAQ
+
+* `six.moves.collection_abc` error has occured after update
+
+This error is due to the [cti-python-stix2](https://github.com/oasis-open/cti-python-stix2) library.
+The solution is described in [this issue](https://github.com/oasis-open/cti-python-stix2/issues/425).
+
+Try these commands below.
+
+```
+pip3 uninstall six
+pip3 install --no-cache-dir six
+```
+
