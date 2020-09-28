@@ -88,7 +88,7 @@ The script will create initial DB info.
 ## Change System Timezone
 
 S-TIP uses `UTC` as a default system timezone.
-If you would like to change it, open `/opt/s-tip/.env` and edit `TIMEZONE=UTC` (i.e. `TIMEZONE=Asia/Tokyo`)
+If you would like to change it, open `/opt/s-tip/.env` and edit `TIME_ZONE=UTC` (i.e. `TIME_ZONE=Asia/Tokyo`)
 
 ## Restart apache2
 
