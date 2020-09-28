@@ -9,6 +9,8 @@ Works with
 
 The following installation process is for Ubuntu 16.04 LTS or higher.
 
+We have confirmed that S-TIP also works on Ubuntu 18.04 LTS on AWS.
+
 ## Create user "stip"
 
 S-TIP runs as **stip** user by default.
@@ -82,6 +84,11 @@ During the message after "---- init MySQL ----", you will be asked to "Enter pas
 Input "**root**" as the initial password.
 
 The script will create initial DB info.
+
+## Change System Timezone
+
+S-TIP uses `UTC` as a default system timezone.
+If you would like to change it, open `/opt/s-tip/.env` and edit `TIMEZONE=UTC` (i.e. `TIMEZONE=Asia/Tokyo`)
 
 ## Restart apache2
 
