@@ -9,7 +9,7 @@ Works with
 
 The following installation process is for Ubuntu 16.04 LTS or higher.
 
-We have confirmed that S-TIP also works on Ubuntu 18.04 LTS on AWS.
+We have confirmed that S-TIP also works on Ubuntu 18.04 LTS on AWS and MS Azure.
 
 ## Create user "stip"
 
