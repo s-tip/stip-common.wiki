@@ -46,4 +46,4 @@ When you update S-TIP from version 1.0.1 or 1.0 to 1.1, both of "For Poll Collec
 
 If you have already set TAXII client settings before S-TIP Version 1.1, it is necessary for all TAXII client settings to check according to their uses. 
 
-![My Unicorn](https://github.com/s-tip/stip-common/raw/images/TAXII1_config.png)
+![TAXII Client Setting](https://github.com/s-tip/stip-common/raw/images/TAXII1_config.png)
