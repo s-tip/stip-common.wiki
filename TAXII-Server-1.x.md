@@ -1,5 +1,3 @@
-## TAXII Server
-
 S-TIP runs as a TAXII version 1.x Server by installing [opentaxii](https://github.com/eclecticiq/OpenTAXII).
 
 This section describes opentaxii installation and link with S-TIP.
