@@ -1,8 +1,7 @@
 ## TAXII Server 2.1
 
-From S-TIP Version 1.1, S-TIP can support a TAXII 2.1 server.
-
-This section describes how to set configuration.
+Starting with Version 1.1, S-TIP supports TAXII 2.1 server functionality.
+This section describes how to configure the TAXII 2.1 server functionality.
 
 
 ### 1. Port
