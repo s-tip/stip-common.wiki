@@ -92,7 +92,7 @@ If you would like to change it, open `/opt/s-tip/.env` and edit `TIME_ZONE=UTC` 
 
 ## Restart apache2
 
-S-TIP uses 443, 10000, 10001 ports by default.
+S-TIP uses 443, 8443, 8444, 10000, 10001 ports by default.
 
 Restart apache2 service:
 
