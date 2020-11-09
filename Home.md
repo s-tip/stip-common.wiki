@@ -10,15 +10,25 @@ S-TIP is built around a very simple, but extremely powerful concept - Convert wh
 
 ## S-TIP Architecture
 
-S-TIP consists of three modules. 
+S-TIP consists of four main modules, 
 
-1. RS
-2. SNS
-3. GV
+1. Common
+2. RS
+3. SNS
+4. GV
+
+and two optional modules.
+
+1. TXS
+2. TXS2
 
 ![S-TIP Architecture](https://github.com/s-tip/stip-common/raw/images/S-TIP_architecture.png)
 
-### 1. RS (Repository System)
+### 1. Common
+
+Common hosts common functionalities for other S-TIP modules
+
+### 2. RS (Repository System)
 
 RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1.x and STIX 2.x data. RS serves as a TAXII client. RS as a TAXII client can connect to TAXII servers to download STIX files.
 (RS also serves as TAXII server with using [opentaxii](https://github.com/eclecticiq/OpenTAXII).)
@@ -39,7 +49,7 @@ S-TIP TAXII Client supports for receiving STIX from DHS AIS (Automated Indicator
 
 See the [REST API](https://github.com/s-tip/stip-common/wiki/REST-API).
 
-### 2. SNS (Social Networking Service)
+### 3. SNS (Social Networking Service)
 
 SNS is a practical interface of social media for users. It uses [bootcamp](https://github.com/vitorfs/bootcamp) internally.
 
@@ -76,7 +86,7 @@ User creates a new post with Title/Content/Attachment files(e.g. CSV of indicato
 * Splunk
 * Phantom
 
-### 3. GV (Graph View)
+### 4. GV (Graph View)
 
 GV is a CTI Graph Analytics View. 
 
