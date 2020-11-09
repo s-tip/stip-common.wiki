@@ -6,7 +6,7 @@ S-TIP is built around a very simple, but extremely powerful concept - Convert wh
 
 ## STIX/TAXII Support
 * STIX 1.1/1.2/2.0/**2.1**
-* TAXII 1.1/**2.0/2.1** Client/Server
+* TAXII 1.1/**2.0/2.1** Client and TAXII 1.1/**2.1** Server
 
 ## S-TIP Architecture
 
