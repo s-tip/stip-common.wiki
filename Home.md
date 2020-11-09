@@ -17,10 +17,10 @@ S-TIP consists of four main modules,
 3. SNS
 4. GV
 
-and two optional modules for TAXII 1.x and 2.x Servers.
+and two optional modules for TAXII 1.1 and 2.1 Servers.
 
-1. TXS
-2. TXS2
+1. TXS (TAXII 1.1 Server)
+2. TXS2 (TAXII 2.1 Server)
 
 This article explains the four main modules. The following figure shows how those modules are organized to form S-TIP as a whole.
 
