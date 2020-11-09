@@ -37,7 +37,7 @@ RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1
 
 ![RS List view](https://github.com/s-tip/stip-common/raw/images/RS_List.png)
 
-#### Adapter for CTI sources / 3rd party tools
+#### Adapters for CTI sources / 3rd party tools
 
 * AlienVault OTX
 * MISP
