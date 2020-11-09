@@ -53,7 +53,7 @@ See the [REST API](https://github.com/s-tip/stip-common/wiki/REST-API).
 
 ### 3. SNS (Social Networking Service)
 
-SNS is a practical interface of social media for users. It uses [bootcamp](https://github.com/vitorfs/bootcamp) internally.
+SNS provides a social media interface for human users. It uses [bootcamp](https://github.com/vitorfs/bootcamp) internally.
 
 ![screenshot](https://github.com/s-tip/stip-common/raw/images/stip_oss_screenshot%E3%83%BC.PNG)
 
