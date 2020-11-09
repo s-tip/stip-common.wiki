@@ -17,10 +17,12 @@ S-TIP consists of four main modules,
 3. SNS
 4. GV
 
-and two optional modules.
+and two optional modules for TAXII 1.x and 2.x Servers.
 
 1. TXS
 2. TXS2
+
+This article explains the four main modules. The following figure shows how those modules are organized to form S-TIP as a whole.
 
 ![S-TIP Architecture](https://github.com/s-tip/stip-common/raw/images/S-TIP_architecture.png)
 
@@ -39,7 +41,7 @@ RS is the store and transport hub of STIX files. It uses MongoDB to store STIX 1
 
 * AlienVault OTX
 * MISP
-* iSIGHTPartners
+* iSIGHT Partners
 
 #### DHS AIS Support
 
