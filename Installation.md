@@ -156,10 +156,11 @@ You will log in as admin automatically with SSO (Single Sign-On).
 
 ![SNS_dashboard.png](https://github.com/s-tip/stip-common/raw/images/S-TIP_SNS_dashboard.PNG)
 
-## Install TAXII Server (Option)
+## Install TAXII v1 Server (Option)
+TAXII v2 server is bundled in S-TIP by default.
 
-If you want to add TAXII Server function, install [opentaxii](https://github.com/eclecticiq/OpenTAXII) and link from RS.
-See the [TAXII Server](https://github.com/s-tip/stip-common/wikis/TAXII-server).
+If you want to add TAXII v1 Server function, install [opentaxii](https://github.com/eclecticiq/OpenTAXII) and link from RS.
+See the [TAXII Server v1](https://github.com/s-tip/stip-common/wiki/TAXII-Server-1.x).
 
 Congratulations! Let's move to the [Tutorial](https://github.com/s-tip/stip-common/wikis/Tutorial) page.
 
