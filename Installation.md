@@ -1,6 +1,4 @@
-# Installation
-
-Works with
+S-TIP works with
 
 * Python 3.6+
 * MySQL 5.7+
