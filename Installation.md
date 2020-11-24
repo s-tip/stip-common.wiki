@@ -166,17 +166,19 @@ We recommend to use TAXII v2 server in S-TIP.
 If you want to add TAXII v1 Server function, install [opentaxii](https://github.com/eclecticiq/OpenTAXII) and link from RS.
 See the [TAXII Server v1](https://github.com/s-tip/stip-common/wiki/TAXII-Server-1.x).
 
-## FAQ
+## Trouble Shooting
 
-* `six.moves.collection_abc` error has occured after update
+* `six.moves.collection_abc` error has occurred
 
-This error is due to the [cti-python-stix2](https://github.com/oasis-open/cti-python-stix2) library.
-The solution is described in [this issue](https://github.com/oasis-open/cti-python-stix2/issues/425).
+    The following error is due to the [cti-python-stix2](https://github.com/oasis-open/cti-python-stix2) library.
+    ```
+    ModuleNotFoundError: No module named 'six.moves.collections_abc'
+    ```
+    Installing new version of stix2 upgrades six (>=1.13.0), then the error was solved.
 
-Try these commands below.
+    Try these commands below.
 
-```
-pip3 uninstall six
-pip3 install --no-cache-dir six
-```
+    ```
+    pip3 install "stix2>=1.15.0"
+    ```
 
