@@ -13,6 +13,11 @@ S-TIP RS provides REST API. You can access to STIX (XML or JSON) data via API.
 | GET  | /api/v1/stix_files_package_id/<package_id>/stix | Get the stix content that you specify by **package_id**. |
 | GET  |  /api/v1/stix_files_package_id/<package_id>/related_packages | Get **related CTI** with a specified package_id from the S-TIP database like graph view function. |
 | POST | /api/v1/stix_files_v2/&lt;observed_data_id&gt;/sighting | Add STIXv2 observed data specified by **observed_data_id**. |
+| GET | /api/v1/stix_files_v2/&lt;object_refs&gt;/language_contents| Get a language content.|
+| POST | /api/v1/stix_files_v2/&lt;object_refs&gt;/language_contents| Post a launguage content. |
+| GET | /api/v1/stix_files_v2/search_bundle&match[object_id]=&lt;object_id&gt; | Get a **bundle id** by **object_id**. If no query is specified, get a list which contains all **bundle id**. |
+| GET | /api/v1/stix_files_v2/object/&lt;object_id&gt;| Get an object content by **object_id**.|
+| DELETE | /api/v1/stix_files_v2/object/&lt;object_id&gt;| Delete a STIX content which contains an object whose id is **object_id**.||
 | GET  | /api/v1/sns/feeds | Get a feed list in S-TIP SNS. |
 | GET  | /api/v1/sns/attaches | Get the attachment files list in S-TIP SNS. |
 | GET  | /api/v1/sns/contents | Get post content in S-TIP SNS. |
