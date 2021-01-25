@@ -151,7 +151,7 @@ TAXII Client must also set `application/taxii+json;version=2.1` in `Accept` of H
 
 ---
 
-- [x] Filtering by `added_afer`
+- [x] Filtering by `added_after`
 - [x] Filtering by `match[type]`
 - [x] Filtering by `match[id]`
 - [x] Filtering by `match[spec_version]`
