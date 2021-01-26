@@ -27,7 +27,8 @@ If S-TIP TAXII Server is running on "10.0.3.100:9000", the following is an examp
 
 Uncheck "Use Certificate Authentication"/"Use SSL"/"Push on Adding Files".
 
-Login ID and password are the same as S-TIP RS.
+A login ID is the same as S-TIP RS. a login password is the same as S-TIP RS REST API Key.
+The REST API key is available from a profile page.
 
 If you would like to connect this collection for consuming, check "For Poll Collection".
 
