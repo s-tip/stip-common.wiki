@@ -125,7 +125,10 @@ After you fill the fields, click `Save changes`.
 ### 5. Client Setting
 
 TAXII Client must set an `Authorization` value in HTTP Request Header.
-The value ID, Password of the `Authorizaion` must be the account of the S-TIP instance.
+The ID of the `Authorization` must be the account of the S-TIP instance.
+The Password of the `Authorization` must be the REST API key of the S-TIP instance.
+The API key is available from a profile page of S-TIP RS.
+
 
 TAXII Client must also set `application/taxii+json;version=2.1` in `Accept` of HTTP Request Header. 
 
