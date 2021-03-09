@@ -60,6 +60,25 @@ If you see the "Internal Server Error" page after login, please restart the dock
 $ sudo chown -R 1000:1000 data/rs_community
 ```
 
+* docker-compose on WSL (Windows Subsystem for Linux)
+
+  If you cannot start `docker-compose up`, please comment out the mongo volume option in a `docker-compose.yml`.
+
+```
+  mongo:
+    image: mongo:4.4
+    restart: always
+    ports:
+      - "27017:27017"
+    expose:
+      - "27017"
+    # volumes:
+    #  # mount dir for DB persistence
+    #  - ./data/mongo_data:/data/db
+```
+
+It may be a mongo container issue on windows.
+
 ## Tutorial
 
 See the [Tutorial](https://github.com/s-tip/stip-common/wikis/Tutorial).
