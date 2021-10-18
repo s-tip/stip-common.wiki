@@ -7,7 +7,7 @@ S-TIP works with
 
 The following installation process is for Ubuntu 16.04 LTS or higher.
 
-We have confirmed that S-TIP also works on Ubuntu 18.04 LTS on AWS and MS Azure.
+We have confirmed that S-TIP also works on Ubuntu 18.04/20.04 LTS on AWS and MS Azure.
 
 ## Create user "stip"
 
@@ -15,8 +15,7 @@ S-TIP runs as **stip** user by default.
 
 * create "stip" user & add it to "stip" group
  ```
- $ sudo adduser stip
- $ sudo adduser stip stip
+ $ sudo adduser --gecos "STIP user" stip
  ```
 * add "stip" user to "sudo"/"adm" groups
  ```
@@ -24,7 +23,10 @@ S-TIP runs as **stip** user by default.
  $ sudo gpasswd -a stip adm
  ```
 
-Log out the current user and log in as the "stip" user.
+Log in as the "stip" user.
+ ```
+ $ su - stip
+ ```
 
 ## Install S-TIP common modules
 
@@ -59,7 +61,7 @@ During installation, you are asked to set password for MySQL root. Set "root" as
 
 #### For libssl1.1 configuration:
 
-During installation, you are asked to select Yes or No with the following message.
+During installation, the following message may ask you to select Yes or No.
 
 Select **Yes** for restarting services automatically.
 
