@@ -135,3 +135,15 @@ Specify "ExecStart=/etc/init.d/supervisord start".
 ```
 sudo systemctl enable supervisord
 ```
+
+---
+
+* FAQ
+
+If you have an error about `Permisson denied /root/.stixmarx`, please run `sudo mkdir /root/.stixmarx; sudo chown 0666 /root/.stixmarx/`.
+
+[`stixmarx`](https://github.com/mitre/stixmarx) is one of the STIX converter libraries.
+
+The library requires storing some JSON files into `~/.stixmarx`. S-TIP TXS runs via `supervisor` and `supervisor` runs as a root user.
+On the other hand, supervisor runs S-TIP TXS as a `stip` user. So `stixmarx` can not create `/root/.stixmarx`.
+
