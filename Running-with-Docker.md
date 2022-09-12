@@ -19,6 +19,12 @@ $ docker-compose up
 ```
 If you are using macOS/Windows, There is a problem that docker volumes don't work with MongoDB. Comment out "volumes" line in docker-compose.yml.
 
+If you are using MacOS with Apple Silicon, please use `docker-compose_arm64.yml` instaed of `docker-compose.yml`.
+
+```
+$ docker-compose -f docker-compse_arm64.yml up
+```
+
 ## 3. Access to the Web GUI
 
 At first, you **must** access RS with the following URL and change the default password.
@@ -78,6 +84,10 @@ $ sudo chown -R 1000:1000 data/rs_community
 ```
 
 It may be a mongo container issue on windows.
+
+* Unsupported config option `platform`
+
+Please upgrade your `docker-compose` module from [here](https://github.com/docker/compose/releases/)
 
 ## Tutorial
 
