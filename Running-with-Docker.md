@@ -89,31 +89,14 @@ It may be a mongo container issue on windows.
 
 Please upgrade your `docker-compose` module from [here](https://github.com/docker/compose/releases/)
 
-## Ubuntu 22.04
+* Ubuntu 22.04
 
-If you would like to use Ubuntu 22.04 instead of Ubuntu 20.04, please modified the `Dockerfile` below.
-
+If you fail to run `setup_rs.sh` under Ubuntu 22.04, please install `libssl` before `apt install -y mongodb-org` like below.
 ```
-< FROM ubuntu:22.04
----
-> FROM ubuntu:20.04
-```
-
-```
-<     git python3.10 sudo dialog wget
----
->     git python3.8 sudo dialog wget
-```
-
-Please install `libssl` before `apt install -y mongodb-org` like below.
-
-```
-RUN wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
-RUN sudo dpkg -i ./libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
-RUN apt update && apt install -y \
-    mongodb-org \
- && apt clean \
- && rm -rf /var/lib/apt/lists/*
+wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
+dpkg -i ./libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
+apt update
+apt install -y mongodb-org
 ```
 
 ## Tutorial
