@@ -184,3 +184,21 @@ See the [TAXII Server v1](https://github.com/s-tip/stip-common/wiki/TAXII-Server
     pip3 install "stix2>=1.15.0"
     ```
 
+* mongodb under Ubuntu 22.04
+
+If you fail to run `setup_rs.sh` under Ubuntu 22.04, please install `libssl` before `apt install -y mongodb-org` like below.
+```
+wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
+dpkg -i ./libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
+apt update
+apt install -y mongodb-org
+```
+
+* supervisor under Ubuntu 22.04
+
+If you get something wrong about supervisor on Ubuntu 22.04, please try to run `apt` command.
+It seems to be not installed supervisor via `pip3` command.
+
+```
+sudo apt install supervisor
+```
