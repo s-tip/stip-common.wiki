@@ -202,3 +202,9 @@ It seems to be not installed supervisor via `pip3` command.
 ```
 sudo apt install supervisor
 ```
+
+And, if you encountered the issue about `gunicorn3`, please install it.
+
+```
+sudo apt install -y gunicorn
+``` 
