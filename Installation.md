@@ -85,7 +85,7 @@ Input "**root**" as the initial password.
 
 The script will create initial DB info.
 
-## Change System Timezone
+## Change System Timezone (if needed)
 
 S-TIP uses `UTC` as a default system timezone.
 If you would like to change it, open `/opt/s-tip/.env` and edit `TIME_ZONE=UTC` (i.e. `TIME_ZONE=Asia/Tokyo`)
@@ -189,7 +189,7 @@ See the [TAXII Server v1](https://github.com/s-tip/stip-common/wiki/TAXII-Server
 If you fail to run `setup_rs.sh` under Ubuntu 22.04, please install `libssl` before `apt install -y mongodb-org` like below.
 ```
 wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
-dpkg -i ./libssl1.1_1.1.1-1ubuntu2.1~18.04.20_amd64.deb
+dpkg -i ./libssl1.1_1.1.1-1ubuntu2.1~18.04.24_amd64.deb
 apt update
 apt install -y mongodb-org
 ```
