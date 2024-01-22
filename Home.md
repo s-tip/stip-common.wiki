@@ -98,3 +98,22 @@ When the user selects a specific STIX, S-TIP automatically searches related STIX
 (In the below diagram, Each STIX has the same IPv4 address as an indicator). 
 
 ![GV](https://github.com/s-tip/stip-common/raw/images/gv_similarity_ipv4_with_2Campaign.png)
+
+## Supported Clients
+- Windows 11
+```
+Chrome: 120.0.6099.225
+Edge: 120.0.2210.144 
+FireFox: 121.0.1
+```
+
+- MacOS 14.2.1
+```
+Chrome: 120.0.6099.234
+Safari: 17.2.1
+```
+- Ubuntu 22.04
+```
+Chrome: 120.0.6099.224
+FireFox: 121.0.1
+```
